@@ -177,7 +177,7 @@ public interface BabbleConfig extends Config
 	@ConfigItem(
 		keyName = "playSound",
 		name = "Play sound",
-		description = "Play a sound effect when a translated word appears in chat, dialog, overhead text, or a drop at your feet",
+		description = "Play a sound effect when a translated word appears in chat, dialog, overhead text, or a drop at your feet. Disabled in boss regions.",
 		position = 0,
 		section = soundSection
 	)

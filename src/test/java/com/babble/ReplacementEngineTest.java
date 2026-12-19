@@ -110,16 +110,6 @@ public class ReplacementEngineTest
 	}
 
 	@Test
-	public void doesNotRetranslateItsOwnOutput()
-	{
-		engine.update("Gielinor=Runescape\nLumbridge=Gielinor");
-
-		String once = engine.apply("Lumbridge").getText();
-		assertEquals("Gielinor", visible(once));
-		assertEquals("Gielinor", visible(engine.apply(once)));
-	}
-
-	@Test
 	public void emptyConfigDoesNothing()
 	{
 		engine.update("");
@@ -158,11 +148,6 @@ public class ReplacementEngineTest
 
 	private static String visible(ApplyResult result)
 	{
-		return visible(result.getText());
-	}
-
-	private static String visible(String text)
-	{
-		return ReplacementEngine.stripMarker(text);
+		return result.getText();
 	}
 }

@@ -20,8 +20,6 @@ import javax.inject.Singleton;
 @Singleton
 class ReplacementEngine
 {
-	static final char MARKER = '\u200B';
-
 	private static final Pattern LINE_SEPARATOR = Pattern.compile("\\r?\\n");
 	private static final Pattern PAIR = Pattern.compile("\\s*(?:=>|=|\\|)\\s*");
 
@@ -53,17 +51,8 @@ class ReplacementEngine
 
 		this.lookup = parsed;
 		this.pattern = Pattern.compile(
-			"(<[^>]+>)|(?<!" + MARKER + ")(?<!\\w)(" + alternation + ")(?!\\w)",
+			"(<[^>]+>)|(?<!\\w)(" + alternation + ")(?!\\w)",
 			Pattern.CASE_INSENSITIVE | Pattern.UNICODE_CASE);
-	}
-
-	static String stripMarker(String text)
-	{
-		if (text == null || text.indexOf(MARKER) < 0)
-		{
-			return text;
-		}
-		return text.replace(String.valueOf(MARKER), "");
 	}
 
 	boolean isEmpty()
@@ -132,11 +121,9 @@ class ReplacementEngine
 			}
 
 			out.append(input, last, matcher.start());
-			// Marker sits immediately before the replacement so a later pass will not
-			// treat that output as a new input (Lumbridge -> Gielinor stays Gielinor).
 			String rendered = highlight
-				? wrap(MARKER + replacement, highlightColor)
-				: (MARKER + replacement);
+				? wrap(replacement, highlightColor)
+				: replacement;
 			ArticleFixer.attach(out, found, rendered);
 			last = matcher.end();
 			count++;

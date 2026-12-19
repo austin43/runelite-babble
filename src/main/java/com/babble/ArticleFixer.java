@@ -213,7 +213,7 @@ final class ArticleFixer
 		while (i > 0)
 		{
 			char c = out.charAt(i - 1);
-			if (Character.isWhitespace(c) || c == ReplacementEngine.MARKER)
+			if (Character.isWhitespace(c))
 			{
 				i--;
 				continue;
@@ -232,8 +232,7 @@ final class ArticleFixer
 		}
 
 		int insertAt = i;
-		while (insertAt < out.length() && (Character.isWhitespace(out.charAt(insertAt))
-			|| out.charAt(insertAt) == ReplacementEngine.MARKER))
+		while (insertAt < out.length() && Character.isWhitespace(out.charAt(insertAt)))
 		{
 			insertAt++;
 		}
@@ -332,7 +331,7 @@ final class ArticleFixer
 		{
 			return "";
 		}
-		return ReplacementEngine.stripMarker(phrase).replaceAll("<[^>]+>", "");
+		return phrase.replaceAll("<[^>]+>", "");
 	}
 
 	private static String visibleNoun(String renderedReplacement)
@@ -355,7 +354,7 @@ final class ArticleFixer
 		while (i > 0)
 		{
 			char c = out.charAt(i - 1);
-			if (Character.isWhitespace(c) || c == ReplacementEngine.MARKER)
+			if (Character.isWhitespace(c))
 			{
 				i--;
 				continue;
@@ -378,10 +377,6 @@ final class ArticleFixer
 		for (int i = 0; i < rendered.length(); i++)
 		{
 			char c = rendered.charAt(i);
-			if (c == ReplacementEngine.MARKER)
-			{
-				continue;
-			}
 			if (c == '<')
 			{
 				int gt = rendered.indexOf('>', i);

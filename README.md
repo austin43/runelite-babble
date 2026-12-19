@@ -27,7 +27,7 @@ Each of these can be turned on or off:
 
 ## Chat highlighting and sound
 
-Enable **Highlight masked words** to color replacements in the chat box. Enable **Play sound** to hear a game sound effect when a translated word appears in chat, dialog, overhead text, or a drop at your feet. Pick a preset sound or a custom sound ID.
+Enable **Highlight masked words** to color replacements in the chat box. Enable **Play sound** to hear a game sound effect when a translated word appears in chat, dialog, overhead text, or a drop at your feet. Pick a preset sound or a custom sound ID. Sounds do not play in boss regions (Inferno, ToB, ToA, and the same list Watchdog uses).
 
 ## Run locally
 
