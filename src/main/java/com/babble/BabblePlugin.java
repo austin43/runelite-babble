@@ -12,6 +12,7 @@ import net.runelite.api.MenuEntry;
 import net.runelite.api.Player;
 import net.runelite.api.Tile;
 import net.runelite.api.WorldView;
+import net.runelite.api.coords.WorldPoint;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.ClientTick;
 import net.runelite.api.events.ItemSpawned;
@@ -399,12 +400,19 @@ public class BabblePlugin extends Plugin
 	private boolean inBossRegion()
 	{
 		Player local = client.getLocalPlayer();
-		WorldView worldView = client.getTopLevelWorldView();
-		if (local == null || worldView == null)
+		if (local == null)
 		{
 			return false;
 		}
-		return BossRegion.isBanned(worldView, local.getWorldLocation().getRegionID());
+
+		WorldView worldView = local.getWorldView();
+		if (worldView == null)
+		{
+			return false;
+		}
+
+		int regionId = WorldPoint.fromLocalInstance(client, local.getLocalLocation()).getRegionID();
+		return BossRegion.isBanned(worldView, regionId);
 	}
 
 	private void playSound()
